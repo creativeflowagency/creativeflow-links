@@ -3,220 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rich Malone · Links</title>
-<meta name="description" content="CreativeFlow: plan, script and grow your channel, all in one place. Join the community or visit the website.">
+<title>Rich Malone · Editor, Creator, Builder</title>
+<meta name="description" content="Rich Malone: video editor, YouTube creator and founder of CreativeFlow. My story, my channels, what I'm building, and how to work with me.">
 <meta property="og:title" content="Rich Malone">
-<meta property="og:description" content="Digital Creator · Digital Product &amp; YouTube">
+<meta property="og:description" content="Editor. Creator. Builder.">
 <meta property="og:image" content="https://richmalone.site/yt-main-avatar.jpg">
-<meta name="theme-color" content="#0A0712">
+<meta name="theme-color" content="#050407">
 <link rel="icon" href="yt-main-avatar.jpg">
 <link rel="apple-touch-icon" href="yt-main-avatar.jpg">
 <style>
   :root {
-    --bg: #0A0712; --card: rgba(255, 255, 255, 0.05); --card-hover: rgba(255, 255, 255, 0.09); --border: rgba(255, 255, 255, 0.1);
-    --text: #F5F2FB; --muted: #B3ABC9; --accent: #8358FF; --accent-2: #5865F2;
-    --font: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    --bg: #050407; --panel: #0D0B12; --line: rgba(255, 255, 255, 0.09);
+    --text: #F4F1F8; --muted: #A49DB4; --accent: #8358FF; --warm: #FFB547;
+    --display: Helvetica, 'Helvetica Neue', Arial, sans-serif;
+    --body: Helvetica, 'Helvetica Neue', Arial, sans-serif;
   }
-  *, *::before, *::after { box-sizing: border-box; font-family: var(--font); }
-  html, body { margin: 0; min-height: 100%; }
-  body {
-    font-family: var(--font); color: var(--text); -webkit-font-smoothing: antialiased;
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; overflow-x: clip; }
+  body { background: var(--bg); color: var(--text); font-family: var(--body); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Film grain over everything, and a soft vignette */
+  body::before { content: ''; position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.9s steps(4) infinite; }
+  @keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); } }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; overflow: hidden;
+    padding: 60px 16px 70px; }
+  .hero-bg { position: absolute; inset: 0; z-index: 0;
     background:
-      radial-gradient(80% 50% at 50% -10%, rgba(131, 88, 255, 0.35), transparent 70%),
-      radial-gradient(60% 40% at 100% 100%, rgba(88, 101, 242, 0.18), transparent 70%),
-      radial-gradient(50% 35% at 0% 80%, rgba(235, 69, 158, 0.12), transparent 70%),
-      var(--bg);
-    min-height: 100vh; min-height: 100dvh; isolation: isolate;
+      radial-gradient(60% 55% at 50% 45%, rgba(131, 88, 255, 0.32), transparent 70%),
+      radial-gradient(40% 40% at 80% 70%, rgba(255, 181, 71, 0.10), transparent 70%),
+      var(--bg); }
+  .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75)); }
+  .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
+  .hero-inner { position: relative; z-index: 2; }
+  .portrait { width: clamp(120px, 22vw, 170px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin: 0 auto 26px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 30px 80px rgba(131, 88, 255, 0.45); animation: rise 1s 0.1s both; }
+  .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--warm); margin: 0 0 10px; animation: rise 1s 0.25s both; }
+  .hero h1 { font-family: var(--display); font-weight: 800; font-size: clamp(56px, 12vw, 140px); line-height: 0.92; letter-spacing: -0.045em; margin: 0;
+    text-shadow: 0 10px 60px rgba(131, 88, 255, 0.35); animation: rise 1s 0.35s both; }
+  .roles { font-family: var(--display); font-weight: 700; font-size: clamp(15px, 2.4vw, 20px); letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); margin: 14px 0 0; animation: rise 1s 0.5s both; }
+  .roles span { color: var(--text); }
+  .scroll { position: absolute; z-index: 4; bottom: 24px; left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translate(-50%, 6px); } }
+  @media (max-height: 860px) { .scroll { display: none; } }
+  /* Latest video, under the name */
+  .latest { width: min(860px, 100%); margin: 34px auto 0; animation: rise 1s 0.65s both; }
+  .latest .player { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 100px rgba(0, 0, 0, 0.6), 0 20px 80px rgba(131, 88, 255, 0.25); }
+  .latest iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .latest .caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--muted); text-align: left; }
+  .latest .caption b { color: var(--text); font-weight: 700; }
+  .latest .caption a { color: var(--muted); white-space: nowrap; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+  /* Sections */
+  section.block { padding: clamp(72px, 12vw, 130px) clamp(16px, 5vw, 48px); }
+  .wrap { width: min(1080px, 100%); margin: 0 auto; }
+  .label { display: flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.35em; text-transform: uppercase; color: var(--warm); margin: 0 0 18px; }
+  .label::before { content: ''; width: 34px; height: 1px; background: var(--warm); }
+  h2 { font-family: var(--display); font-weight: 800; font-size: clamp(38px, 6.5vw, 76px); line-height: 1; letter-spacing: -0.035em; margin: 0 0 28px; text-wrap: balance; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* Story */
+  .story { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 6vw, 72px); align-items: start; }
+  .story p { color: #D7D1E3; font-size: clamp(16px, 1.6vw, 18.5px); margin: 0 0 18px; }
+  .story .lead { font-size: clamp(20px, 2.4vw, 26px); color: var(--text); font-weight: 500; line-height: 1.45; }
+  .facts { display: grid; gap: 14px; }
+  .fact { padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+  .fact b { display: block; font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; line-height: 1; color: var(--text); }
+  .fact span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 780px) { .story { grid-template-columns: 1fr; } }
+
+  /* Channels: film strip cards */
+  .channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .channel { position: relative; display: block; text-decoration: none; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line);
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease; }
+  .channel:hover { transform: translateY(-6px); border-color: rgba(131, 88, 255, 0.6); box-shadow: 0 24px 60px rgba(131, 88, 255, 0.25); }
+  .channel .frame { aspect-ratio: 4 / 5; background-size: cover; background-position: center; filter: grayscale(0.35) contrast(1.05); transition: filter 0.35s, transform 0.6s; }
+  .channel:hover .frame { filter: none; transform: scale(1.04); }
+  .channel .info { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 20px 20px; background: linear-gradient(transparent, rgba(5, 4, 7, 0.95)); }
+  .channel .tag { font-size: 11px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--warm); }
+  .channel .name { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: -0.02em; line-height: 1; margin-top: 4px; }
+  .channel .go { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .channel .go svg { width: 18px; height: 18px; }
+  @media (max-width: 780px) { .channels { grid-template-columns: 1fr; } .channel .frame { aspect-ratio: 16 / 10; } }
+
+  /* Businesses */
+  .biz { display: grid; gap: 14px; }
+  .biz-item { display: grid; grid-template-columns: 90px 1fr auto; gap: 22px; align-items: center; padding: 26px clamp(18px, 3vw, 30px);
+    border: 1px solid var(--line); border-radius: 18px; background: var(--panel); text-decoration: none; transition: border-color 0.3s, background 0.3s; }
+  a.biz-item:hover { border-color: rgba(131, 88, 255, 0.55); background: #110E18; }
+  .biz-num { font-family: var(--display); font-weight: 800; font-size: 48px; line-height: 1; color: rgba(255, 255, 255, 0.14); }
+  .biz-item h3 { font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3vw, 30px); letter-spacing: -0.02em; line-height: 1; margin: 0 0 6px; }
+  .biz-item p { margin: 0; color: var(--muted); font-size: 15.5px; max-width: 60ch; }
+  .pill { font-size: 11.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+    border: 1px solid var(--line); color: var(--muted); }
+  .pill.live { color: #0B0812; background: var(--warm); border-color: var(--warm); }
+  @media (max-width: 680px) { .biz-item { grid-template-columns: 1fr; gap: 10px; } .biz-num { font-size: 40px; } .pill { justify-self: start; } }
+
+  /* Work with me */
+  .work { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(28px, 6vw, 72px); }
+  .ways { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 12px; }
+  .ways li { padding-left: 26px; position: relative; color: #D7D1E3; }
+  .ways li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 12px; height: 2px; background: var(--accent); }
+  .ways b { color: var(--text); }
+  form { display: grid; gap: 14px; padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+  label { display: grid; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; letter-spacing: normal; text-transform: none; color: var(--text); background: #07060B;
+    border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 13px 14px; outline: none; transition: border-color 0.2s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { min-height: 130px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; font: inherit; font-weight: 800; font-size: 15px; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 16px 22px; border-radius: 14px; border: 0; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, var(--accent), #6A3FE6); box-shadow: 0 14px 40px rgba(131, 88, 255, 0.4); transition: transform 0.15s, box-shadow 0.2s; }
+  .btn:hover { box-shadow: 0 18px 48px rgba(131, 88, 255, 0.55); }
+  .btn:active { transform: scale(0.98); }
+  .btn[disabled] { opacity: 0.6; cursor: default; }
+  .form-msg { min-height: 1.4em; margin: 0; font-size: 14.5px; color: var(--muted); }
+  .form-msg.ok { color: #7EE2A8; } .form-msg.err { color: #FF8A8A; }
+  @media (max-width: 780px) { .work { grid-template-columns: 1fr; } }
+
+  /* Falling particles in the top section only (same as the link page); everything below is one plain colour */
+  .bg-fall { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+  .hero-inner, .wrap, footer > * { position: relative; z-index: 2; }
+
+  /* Connector between sections (like creativeflow.media): a line that fills and glows as you
+     scroll, then the next section's top edge lights up edge to edge. */
+  .scroll-link { position: relative; height: 100px; z-index: 2; }
+  .scroll-link-fill { position: absolute; left: 50%; top: 0; width: 2px; height: 0%; transform: translateX(-50%); border-radius: 2px;
+    background: linear-gradient(180deg, #5B7BFF, var(--accent)); box-shadow: 0 0 10px rgba(91, 123, 255, 0.75); }
+  .scroll-link-dot { position: absolute; left: 50%; width: 9px; height: 9px; border-radius: 50%; transform: translate(-50%, -50%);
+    background: var(--bg); border: 1.5px solid rgba(255, 255, 255, 0.25); z-index: 1; opacity: 0; }
+  .scroll-link-dot.top { top: 0; }
+  .scroll-link-dot.lit { background: #5B7BFF; border-color: #5B7BFF; box-shadow: 0 0 10px rgba(91, 123, 255, 0.85); opacity: 1; }
+  section.block { position: relative; --line-progress: 0; }
+  #story { background: linear-gradient(var(--bg), #0A0812); }
+  #channels { background: linear-gradient(#0A0812, #0F0B1C); }
+  #building { background: linear-gradient(#0F0B1C, #140F26); }
+  #work { background: linear-gradient(#140F26, #1A1331); }
+  body > footer { background: #1A1331; border-top-color: rgba(255, 255, 255, 0.06); }
+  /* Soft glow where the falling line meets the wide line, blending the two together */
+  #story::before { content: ''; position: absolute; top: -90px; left: 50%; width: min(760px, 90vw); height: 180px; z-index: 1; pointer-events: none;
+    transform: translateX(-50%); opacity: var(--line-progress, 0); filter: blur(14px);
+    background:
+      radial-gradient(9% 22% at 50% 50%, rgba(170, 150, 255, 0.85), transparent 100%),
+      radial-gradient(50% 50% at 50% 50%, rgba(131, 88, 255, 0.4), rgba(91, 123, 255, 0.14) 45%, transparent 72%); }
+  #story::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; z-index: 2; transform: scaleX(var(--line-progress, 0));
+    background: linear-gradient(90deg, transparent, #5B7BFF, var(--accent), transparent); box-shadow: 0 0 18px rgba(91, 123, 255, 0.65); }
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-link-fill { transition: height 0.08s linear; }
+    .scroll-link-dot { transition: background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+    #story::after, #story::before { transition: transform 0.08s linear, opacity 0.08s linear; }
   }
-  main {
-    width: min(560px, 100%); margin: 0 auto;
-    padding: calc(48px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; align-items: center;
+
+  footer { padding: 46px 16px calc(46px + env(safe-area-inset-bottom)); text-align: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--text); text-decoration: none; font-weight: 700; }
+  .socials { display: flex; justify-content: center; gap: 18px; margin-bottom: 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .socials a { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
   }
-  .logo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; box-shadow: 0 18px 50px rgba(131, 88, 255, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.12); animation: pop 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
-  h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 6px; animation: rise 0.5s 0.08s both; }
-  .tagline { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.5; text-align: center; max-width: 34ch; animation: rise 0.5s 0.14s both; }
-  .badges { display: flex; gap: 6px; margin: 14px 0 26px; flex-wrap: wrap; justify-content: center; animation: rise 0.5s 0.18s both; }
-  .badge { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); }
-  .links { width: 100%; display: grid; gap: 12px; }
-  .link {
-    position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 18px 12px 14px;
-    border-radius: 18px; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none;
-    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
-    animation: rise 0.5s both; animation-delay: calc(0.22s + var(--i) * 0.06s);
-  }
-  .link:hover { background: var(--card-hover); transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.18); }
-  .link:active { transform: scale(0.98); }
-  .link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .link.primary { background: linear-gradient(135deg, var(--accent), #6A3FE6); border-color: transparent; box-shadow: 0 12px 34px rgba(131, 88, 255, 0.45); }
-  .link.primary:hover { box-shadow: 0 16px 40px rgba(131, 88, 255, 0.6); }
-  .link.discord { background: rgba(88, 101, 242, 0.16); border-color: rgba(88, 101, 242, 0.45); }
-  .icon { width: 40px; height: 40px; flex: none; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.08); }
-  .primary .icon { background: rgba(255, 255, 255, 0.18); }
-  .icon svg { width: 21px; height: 21px; }
-  .text { flex: 1; min-width: 0; text-align: left; }
-  .title { font-weight: 800; font-size: 16px; }
-  .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .primary .sub { color: rgba(255, 255, 255, 0.82); }
-  .arrow { flex: none; opacity: 0.6; }
-  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .row2 .link { min-height: 60px; padding: 10px 12px; gap: 10px; }
-  .row2 .icon { width: 34px; height: 34px; border-radius: 10px; }
-  .row2 .title { font-size: 14.5px; }
-  .row2 .arrow { display: none; }
-  .small-note { font-size: 12.5px; color: var(--muted); margin-top: 2px; text-align: center; }
-  .small-note a { color: var(--muted); }
-  /* YouTube and Social Media rows: cards that slide sideways, with an arrow to scroll */
-  .section { width: 100%; margin-top: 34px; }
-  .section h2 { text-align: center; font-size: 19px; font-weight: 800; margin: 0 0 12px; letter-spacing: -0.01em; animation: rise 0.5s 0.45s both; }
-  .row-wrap { position: relative; animation: rise 0.5s 0.5s both; }
-  /* Looping carousel: cards are placed by script (left / middle / right). */
-  .row { --w: min(290px, 68vw); position: relative; height: calc(var(--w) + 72px); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-  .row .card { position: absolute; top: 0; left: 50%; width: var(--w) !important; margin-left: calc(var(--w) / -2);
-    transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.25, 1), filter 0.45s ease, opacity 0.45s ease; will-change: transform; }
-  .row .card[data-pos="0"] { transform: translateX(0) scale(1); z-index: 3; filter: none; opacity: 1; }
-  .row .card[data-pos="-1"] { transform: translateX(-72%) scale(0.78); z-index: 2; filter: blur(3px) brightness(0.7); opacity: 0.85; }
-  .row .card[data-pos="1"] { transform: translateX(72%) scale(0.78); z-index: 2; filter: blur(3px) brightness(0.7); opacity: 0.85; }
-  .row .card:not([data-pos="0"]) { pointer-events: none; }
-  .row .card:hover { transform: none; }
-  .row .card[data-pos="0"]:hover { transform: translateY(-2px) scale(1.01); }
-  .card { flex: none; scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--border); color: var(--text); text-decoration: none; transition: transform 0.18s ease, border-color 0.18s ease; }
-  .card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.2); }
-  .card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .card-img { position: relative; display: block; background: #000 center / cover no-repeat; }
-  .yt .card-img { aspect-ratio: 1; }
-  .social .card-img { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
-  .social .card-img svg { width: 52%; height: 52%; }
-  .social.x .card-img { background: #000; color: #fff; }
-  .social.tiktok .card-img { background: #000; }
-  .social.insta .card-img { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); color: #fff; }
-  .card-avatar { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); }
-  .yt-play { position: absolute; right: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: #FF0033; color: #fff; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-  .yt-play svg { width: 18px; height: 18px; margin-left: 2px; }
-  .card-label { padding: 14px 14px 16px; font-weight: 800; font-size: 17px; text-align: center; }
-  .card-label small { display: block; font-weight: 600; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-  .row-prev, .row-next { z-index: 5; }
-  .row-prev { position: absolute; left: 4px; top: 40%; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    background: rgba(255, 255, 255, 0.85); color: #111; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
-  .row-next { position: absolute; right: 4px; top: 40%; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
-    background: rgba(255, 255, 255, 0.85); color: #111; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
-  .icon-links { display: flex; gap: 14px; justify-content: center; margin-top: -8px; animation: rise 0.5s 0.2s both; }
-  .icon-link { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text);
-    background: var(--card); border: 1px solid var(--border); transition: transform 0.18s ease, background 0.18s ease; }
-  .icon-link svg { width: 24px; height: 24px; }
-  .icon-link:hover { transform: translateY(-2px); background: var(--card-hover); }
-  .icon-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  /* About me: the personal brand page (about/) */
-  .about-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 11px 20px; border-radius: 999px; text-decoration: none;
-    font-weight: 800; font-size: 14.5px; color: var(--text); background: var(--card); border: 1px solid var(--border);
-    transition: transform 0.18s ease, background 0.18s ease; animation: rise 0.5s 0.26s both; }
-  .about-btn:hover { background: var(--card-hover); transform: translateY(-2px); }
-  .about-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-  .icon-link.featured { background: linear-gradient(135deg, #8358FF, #6A3FE6); border-color: transparent; color: #FFFFFF; box-shadow: 0 8px 22px rgba(131, 88, 255, 0.5); }
-  .bio { line-height: 1.6; }
-  .down { display: inline-block; font-weight: 800; color: #B89CFF; margin: 0 2px; animation: bob 1.4s ease-in-out infinite; }
-  .down.d2 { animation-delay: 0.2s; }
-  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-  /* Background: soft particles falling slowly, like snow */
-  .bg-fall { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  footer { margin-top: 34px; font-size: 12.5px; color: #7E7696; text-align: center; animation: rise 0.5s 0.7s both; }
-  /* Phones only (computers unchanged): everything smaller and tighter so it fits the screen */
-  @media (max-width: 600px) {
-    main { padding: calc(20px + env(safe-area-inset-top)) 14px calc(28px + env(safe-area-inset-bottom)); }
-    .logo { width: 80px; height: 80px; }
-    h1 { font-size: 25px; margin: 12px 0 4px; }
-    .tagline { font-size: 13.5px; }
-    .bio { line-height: 1.4; }
-    .tagline.bio { margin-bottom: 16px !important; }
-    .icon-links { gap: 12px; margin-top: -4px; }
-    .icon-link { width: 42px; height: 42px; }
-    .icon-link svg { width: 20px; height: 20px; }
-    .section { margin-top: 20px; }
-    .section h2 { font-size: 16px; margin-bottom: 8px; }
-    .row { --w: 46vw; height: calc(var(--w) + 50px); }
-    .row .card[data-pos="-1"] { transform: translateX(-66%) scale(0.76); }
-    .row .card[data-pos="1"] { transform: translateX(66%) scale(0.76); }
-    .card { border-radius: 14px; }
-    .card-label { padding: 8px 10px 10px; font-size: 14px; }
-    .card-label small { font-size: 11.5px; margin-top: 1px; }
-    .yt-play { width: 30px; height: 30px; right: 8px; bottom: 8px; }
-    .yt-play svg { width: 14px; height: 14px; }
-    .row-prev, .row-next { width: 32px; height: 32px; top: 34%; }
-    .row-prev svg, .row-next svg { width: 15px; height: 15px; }
-    .row-prev { left: 0; } .row-next { right: 0; }
-    footer { margin-top: 22px; }
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: none; } }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<canvas class="bg-fall" id="bgFall" aria-hidden="true"></canvas>
-<main>
-  <img class="logo" src="yt-main-avatar.jpg" alt="Rich Malone" width="104" height="104">
-  <h1>Rich Malone</h1>
-  <p class="tagline bio" style="margin-bottom:28px">Digital Creator<br>20<br>Digital Product &amp; YouTube<br><span class="down" aria-hidden="true">↓</span>Building <span class="down d2" aria-hidden="true">↓</span></p>
-
-  <nav class="icon-links" aria-label="CreativeFlow links">
-    <a class="icon-link featured" href="https://creativeflow.media" target="_blank" rel="noopener" aria-label="Website" title="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
-    <a class="icon-link" href="https://discord.gg/AkTxFh4Zvh" target="_blank" rel="noopener" aria-label="Join the Discord" title="Join the Discord"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.2A16.6 16.6 0 0 0 15.5 4l-.5 1a15.3 15.3 0 0 0-6 0l-.5-1a16.6 16.6 0 0 0-4.1 1.2C1.8 9 1.1 12.8 1.4 16.5a16.7 16.7 0 0 0 5 2.5l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11.6 0l.4.3a10.8 10.8 0 0 1-1.7.8l1.1 1.7a16.7 16.7 0 0 0 5-2.5c.4-4.3-.7-8-2-11.3zM8.7 14.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg></a>
-  </nav>
-  <a class="about-btn" href="about/">About me <span aria-hidden="true">→</span></a>
-
-  <section class="section" aria-labelledby="ytHead">
-    <h2 id="ytHead">YouTube</h2>
-    <div class="row-wrap">
-      <div class="row">
-        <a class="card yt" href="https://flyn.co/mainchannel" target="_blank" rel="noopener">
-          <span class="card-img" style="background-image:url('yt-main-avatar.jpg')">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </span>
-          <span class="card-label">Rich Malone<small>Main channel</small></span>
-        </a>
-        <a class="card yt" href="https://flyn.co/gaming" target="_blank" rel="noopener">
-          <span class="card-img" style="background-image:url('yt-gaming-avatar.jpg')">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </span>
-          <span class="card-label">MaloneGAMING<small>Gaming</small></span>
-        </a>
-        <a class="card yt" href="https://flyn.co/films" target="_blank" rel="noopener">
-          <span class="card-img" style="background-image:url('yt-films-avatar.jpg')">
-            <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-          </span>
-          <span class="card-label">EditorMalone<small>Films</small></span>
-        </a>
+<main id="top">
+  <section class="hero" aria-label="Rich Malone">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <canvas class="bg-fall" id="bgFall" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <img class="portrait" src="yt-main-avatar.jpg" alt="Rich Malone" width="170" height="170">
+      <p class="kicker">Digital creator · 20</p>
+      <h1>Rich<br>Malone</h1>
+      <p class="roles"><span>Editor</span> · <span>Creator</span> · <span>Builder</span></p>
+      <!-- Latest long video on the main channel (update the video id when a new one is out) -->
+      <div class="latest">
+        <div class="player">
+          <iframe src="https://www.youtube-nocookie.com/embed/wEc7N8O2d9Q?rel=0" title="A Week in London With the Group Chat | Vlog" loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="caption"><span>Latest video · <b>A Week in London With the Group Chat</b></span><a href="https://flyn.co/mainchannel" target="_blank" rel="noopener">More on YouTube</a></div>
       </div>
-      <button type="button" class="row-prev" aria-label="Previous YouTube channel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="row-next" aria-label="Next YouTube channel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <a class="scroll" href="#story">Scroll</a>
+  </section>
+
+  <div class="scroll-link" aria-hidden="true"><div class="scroll-link-fill"></div><span class="scroll-link-dot top"></span></div>
+  <section class="block" id="story">
+    <div class="wrap story">
+      <div class="reveal">
+        <p class="label">The story</p>
+        <h2>A one man army</h2>
+        <p class="lead">I've been creating for as long as I can remember, and these days every frame that goes out with my name on it goes through me.</p>
+        <p>Cutting, adding music, making the final cut: I do all of it. I focus on the details and the tiny stuff people usually miss, because that's what turns raw footage into a video people actually finish.</p>
+        <p>Editing turned into a business. That business turned into tools. Now I'm building CreativeFlow, so other creators can plan, script and grow without the chaos I had to figure out alone.</p>
+      </div>
+      <div class="facts reveal">
+        <div class="fact"><b>3 channels</b><span>Main, gaming and films on YouTube</span></div>
+        <div class="fact"><b>3 products</b><span>An editing agency, a creator app and a creativity game</span></div>
+        <div class="fact"><b>1 editor</b><span>Every project is cut by me, start to finish</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="socialHead">
-    <h2 id="socialHead">Social Media</h2>
-    <div class="row-wrap">
-      <div class="row">
-        <a class="card social x" href="https://flyn.co/xacc" target="_blank" rel="noopener">
-          <span class="card-img"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></span>
-          <span class="card-label">X (Twitter)</span>
+  <section class="block" id="channels">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="label">On screen</p>
+        <h2>My channels</h2>
+      </div>
+      <div class="channels">
+        <a class="channel reveal" href="https://flyn.co/mainchannel" target="_blank" rel="noopener">
+          <div class="frame" style="background-image:url('yt-main-avatar.jpg')" role="img" aria-label="Rich Malone channel"></div>
+          <div class="info"><div class="tag">Main channel</div><div class="name">Rich Malone</div>
+            <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>Watch on YouTube</span></div>
         </a>
-        <a class="card social tiktok" href="https://flyn.co/tiktokrich" target="_blank" rel="noopener">
-          <span class="card-img"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" d="M15.5 2.5h-3v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.5a5.7 5.7 0 1 0 4.8 5.6V8.9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z" transform="translate(-.6 -.4)"/><path fill="#FE2C55" d="M15.5 2.5h-3v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.5a5.7 5.7 0 1 0 4.8 5.6V8.9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z" transform="translate(.6 .4)"/><path fill="#fff" d="M15.5 2.5h-3v12.6a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.5a5.7 5.7 0 1 0 4.8 5.6V8.9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-4.3-4.3z"/></svg></span>
-          <span class="card-label">TikTok</span>
+        <a class="channel reveal" href="https://flyn.co/gaming" target="_blank" rel="noopener">
+          <div class="frame" style="background-image:url('yt-gaming-avatar.jpg')" role="img" aria-label="MaloneGAMING channel"></div>
+          <div class="info"><div class="tag">Gaming</div><div class="name">MaloneGAMING</div>
+            <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>Watch on YouTube</span></div>
         </a>
-        <a class="card social insta" href="https://flyn.co/instarich" target="_blank" rel="noopener">
-          <span class="card-img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></span>
-          <span class="card-label">Instagram</span>
+        <a class="channel reveal" href="https://flyn.co/films" target="_blank" rel="noopener">
+          <div class="frame" style="background-image:url('yt-films-avatar.jpg')" role="img" aria-label="EditorMalone channel"></div>
+          <div class="info"><div class="tag">Films</div><div class="name">EditorMalone</div>
+            <span class="go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3-5.8 3z"/></svg>Watch on YouTube</span></div>
         </a>
       </div>
-      <button type="button" class="row-prev" aria-label="Previous social media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button type="button" class="row-next" aria-label="Next social media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
     </div>
   </section>
 
-  <footer>Made by Rich Malone</footer>
+  <section class="block" id="building">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="label">What I'm building</p>
+        <h2>The businesses</h2>
+      </div>
+      <div class="biz">
+        <a class="biz-item reveal" href="https://creativeflow.media" target="_blank" rel="noopener">
+          <span class="biz-num">01</span>
+          <div><h3>CreativeFlow</h3><p>My video editing agency. Long form, shorts and thumbnails for YouTube creators. Send the raw footage and get back a video you'll want to publish instantly.</p></div>
+          <span class="pill live">Booking now</span>
+        </a>
+        <div class="biz-item reveal">
+          <span class="biz-num">02</span>
+          <div><h3>The CreativeFlow App</h3><p>The app for content creators: idea capture, script writing, a planner, daily tasks and levels, with Adonis, your creative partner, built in. Every editing client gets it free.</p></div>
+          <span class="pill">Coming soon</span>
+        </div>
+        <div class="biz-item reveal">
+          <span class="biz-num">03</span>
+          <div><h3>Creactive</h3><p>A daily creativity training game. Flick keeps you company through short sessions across six creative skills, with a coach that asks questions instead of handing you answers.</p></div>
+          <span class="pill">In development</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="work">
+    <div class="wrap work">
+      <div class="reveal">
+        <p class="label">Work with me</p>
+        <h2>Let's make something</h2>
+        <ul class="ways">
+          <li><b>Editing.</b> Long form, shorts and thumbnails for your channel.</li>
+          <li><b>Collabs.</b> Videos together across gaming, films or the main channel.</li>
+          <li><b>Brands.</b> Sponsorships and partnerships that fit what I make.</li>
+          <li><b>Anything else.</b> Ask. If it's creative, I'm probably in.</li>
+        </ul>
+        <p style="color:var(--muted);margin:0">I read every message myself and reply by email.</p>
+      </div>
+      <form id="contact" class="reveal" novalidate>
+        <label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>What's it about?
+          <select name="topic">
+            <option>Editing</option><option>Collab</option><option>Brand deal</option><option>Something else</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" maxlength="3800" required placeholder="Tell me about your channel or idea"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
+
+<footer>
+  <div class="socials">
+    <a href="https://flyn.co/instarich" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://flyn.co/tiktokrich" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://flyn.co/xacc" target="_blank" rel="noopener">X</a>
+    <a href="https://discord.gg/AkTxFh4Zvh" target="_blank" rel="noopener">Discord</a>
+  </div>
+  Made by Rich Malone
+</footer>
+
 <script>
   // Falling particles: soft dots in white and CreativeFlow purples, drifting down slowly and
   // swaying a little. Fewer on small screens; paused when the tab is hidden; still when the
@@ -239,7 +330,7 @@
     });
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth; h = window.innerHeight;
+      w = canvas.parentElement.clientWidth; h = canvas.parentElement.clientHeight; // the top section, not the window
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const count = Math.round(Math.min(110, Math.max(40, (w * h) / 14000)));
@@ -263,45 +354,63 @@
         ctx.fill();
       }
     }
-    function loop(t) { if (!document.hidden) draw(t); requestAnimationFrame(loop); }
+    let onScreen = true; // no drawing while the top section is scrolled away
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(canvas.parentElement);
+    function loop(t) { if (!document.hidden && onScreen) draw(t); requestAnimationFrame(loop); }
     window.addEventListener('resize', resize);
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas.parentElement);
     resize();
     if (!reduce) requestAnimationFrame(loop);
   })();
 
-  // Each row loops: the middle card is the one you can tap; the arrows, a swipe or the arrow
-  // keys move left or right, and after the last card comes the first again.
-  document.querySelectorAll('.row-wrap').forEach(wrap => {
-    const row = wrap.querySelector('.row');
-    const cards = Array.from(row.querySelectorAll('.card'));
-    const n = cards.length;
-    let current = 0;
-    const place = () => cards.forEach((card, i) => {
-      let pos = ((i - current) % n + n) % n;
-      if (pos > n / 2) pos -= n;
-      card.dataset.pos = String(Math.max(-1, Math.min(1, pos)));
-      card.tabIndex = pos === 0 ? 0 : -1;
-      card.setAttribute('aria-hidden', String(pos !== 0));
+  // Connectors: each fills as it scrolls through view, then lights the top edge of the section after it.
+  (function () {
+    const links = [...document.querySelectorAll('.scroll-link')].map(el => ({
+      el, fill: el.querySelector('.scroll-link-fill'), top: el.querySelector('.top'), next: el.nextElementSibling }));
+    function update() {
+      const vh = window.innerHeight;
+      links.forEach(l => {
+        const p = Math.min(1, Math.max(0, vh > 0 ? (vh - l.el.getBoundingClientRect().top) / vh : 0));
+        l.fill.style.height = (p * 100) + '%';
+        l.top.classList.toggle('lit', p > 0.02);
+        if (l.next) l.next.style.setProperty('--line-progress', p);
+      });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  // Sections fade in as they scroll into view.
+  (function () {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('in')); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    items.forEach(el => io.observe(el));
+  })();
+
+  // Contact form: lands in the Leads list in CreativeFlow HQ, like the form on creativeflow.media.
+  (function () {
+    const form = document.getElementById('contact'), msg = document.getElementById('formMsg');
+    const say = (text, kind) => { msg.textContent = text; msg.className = 'form-msg' + (kind ? ' ' + kind : ''); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = form.elements;
+      const name = f.name.value.trim(), email = f.email.value.trim(), text = f.message.value.trim();
+      if (!name || !text) return say('Add your name and a message.', 'err');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('That email doesn\'t look right.', 'err');
+      const btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
+      try {
+        const res = await fetch('https://creativeflow-ai.netlify.app/api/lead', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message: '[richmalone.site · ' + f.topic.value + '] ' + text, website: f.website.value })
+        });
+        if (res.ok) { form.reset(); say('Sent. I\'ll get back to you by email soon.', 'ok'); }
+        else if (res.status === 429) say('You\'ve sent a few today already. Try again tomorrow.', 'err');
+        else say('Couldn\'t send that. Try again in a minute.', 'err');
+      } catch (err) { say('Couldn\'t reach the server. Check your connection and try again.', 'err'); }
+      btn.disabled = false;
     });
-    const go = (step) => { current = (current + step + n) % n; place(); };
-    wrap.querySelector('.row-prev').addEventListener('click', () => go(-1));
-    wrap.querySelector('.row-next').addEventListener('click', () => go(1));
-    row.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); });
-    // Swipe (phones) or drag (mouse).
-    let startX = null, moved = false;
-    row.addEventListener('pointerdown', (e) => { startX = e.clientX; moved = false; });
-    row.addEventListener('pointermove', (e) => { if (startX !== null && Math.abs(e.clientX - startX) > 8) moved = true; });
-    row.addEventListener('pointerup', (e) => {
-      if (startX === null) return;
-      const dx = e.clientX - startX;
-      startX = null;
-      if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-    });
-    row.addEventListener('pointercancel', () => { startX = null; });
-    // A swipe shouldn't also open the link.
-    row.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
-    place();
-  });
+  })();
 </script>
 </body>
 </html>
