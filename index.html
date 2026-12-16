@@ -41,7 +41,7 @@
       var(--bg); }
   .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75)); }
   .hero::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--bg)); }
-  .hero-inner { position: relative; z-index: 2; }
+  .hero-inner { position: relative; z-index: 2; width: 100%; }
   .portrait { width: clamp(120px, 22vw, 170px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin: 0 auto 26px;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15), 0 30px 80px rgba(131, 88, 255, 0.45); animation: rise 1s 0.1s both; }
   .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.4em; text-transform: uppercase; color: var(--warm); margin: 0 0 10px; animation: rise 1s 0.25s both; }
@@ -54,9 +54,13 @@
   @keyframes bob { 50% { transform: translate(-50%, 6px); } }
   @media (max-height: 860px) { .scroll { display: none; } }
   /* Latest video, under the name */
-  .latest { width: min(860px, 100%); margin: 34px auto 0; animation: rise 1s 0.65s both; }
-  .latest .player { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 40px 100px rgba(0, 0, 0, 0.6), 0 20px 80px rgba(131, 88, 255, 0.25); }
+  .latest { width: min(1180px, 100%); margin: 40px auto 0; animation: rise 1s 0.65s both; }
+  .latest .watch { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 13px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: var(--text); }
+  .latest .watch::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: #ff3b3b; box-shadow: 0 0 0 5px rgba(255, 59, 59, 0.2); }
+  .latest .vtitle { font-family: var(--display); font-weight: 800; font-size: clamp(22px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 auto 20px; max-width: 24ch; }
+  .latest .player { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 120px rgba(0, 0, 0, 0.65), 0 20px 110px rgba(131, 88, 255, 0.4); }
+  @media (max-width: 600px) { .latest { width: calc(100% + 20px); margin-left: -10px; margin-right: -10px; } .latest .player { border-radius: 14px; } .latest .caption { padding: 0 10px; } }
   .latest iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .latest .caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--muted); text-align: left; }
   .latest .caption b { color: var(--text); font-weight: 700; }
@@ -188,11 +192,13 @@
       <p class="roles"><span>Editor</span> · <span>Creator</span> · <span>Builder</span></p>
       <!-- Latest long video on the main channel (update the video id when a new one is out) -->
       <div class="latest">
+        <p class="watch">Watch my latest video</p>
+        <h2 class="vtitle">A Week of Building My App Around a Day Job</h2>
         <div class="player">
-          <iframe src="https://www.youtube-nocookie.com/embed/wEc7N8O2d9Q?rel=0" title="A Week in London With the Group Chat | Vlog" loading="lazy"
+          <iframe src="https://www.youtube-nocookie.com/embed/K5H59uPdHfk?rel=0&amp;modestbranding=1&amp;playsinline=1" title="A Week of Building My App Around a Day Job"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <div class="caption"><span>Latest video · <b>A Week in London With the Group Chat</b></span><a href="https://flyn.co/mainchannel" target="_blank" rel="noopener">More on YouTube</a></div>
+        <div class="caption"><span>Latest video · posted 13 December</span><a href="https://flyn.co/mainchannel" target="_blank" rel="noopener">More on YouTube</a></div>
       </div>
     </div>
     <a class="scroll" href="#story">Scroll</a>
